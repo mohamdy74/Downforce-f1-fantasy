@@ -58,7 +58,7 @@ export async function enqueueJob(
     .from("jobs")
     .insert({
       type: job.type,
-      payload: (job.payload ?? {}) as Json,
+      payload: (job.payload ?? {}) as NonNullable<Json>,
       dedup_key: job.dedupKey ?? null,
       created_by: job.createdBy ?? null,
       max_attempts: job.maxAttempts ?? 5,

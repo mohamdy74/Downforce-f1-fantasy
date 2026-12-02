@@ -189,7 +189,7 @@ export const executeStewardAction = createServerFn({ method: "POST" })
           user_id: d.userId,
           race_id: d.raceId,
           points: pts,
-          breakdown: { stewardOverride: true, total: pts } as unknown as Json,
+          breakdown: { stewardOverride: true, total: pts } as unknown as NonNullable<Json>,
           updated_at: new Date().toISOString(),
         },
         { onConflict: "user_id,race_id" },
@@ -305,7 +305,7 @@ export const executeStewardAction = createServerFn({ method: "POST" })
           fl: d.fl ?? null,
           dnf: d.dnf ?? null,
           top10: [[], d.top10 ?? []],
-        } as unknown as Json,
+        } as unknown as NonNullable<Json>,
       });
       return { ok: true, msg: "Player picks saved & logged by Stewards." };
     }
@@ -376,7 +376,7 @@ export const executeStewardAction = createServerFn({ method: "POST" })
         user_id: string;
         race_id: string;
         points: number;
-        breakdown: Json;
+        breakdown: NonNullable<Json>;
         updated_at: string;
       }> = [];
       for (const p of profiles ?? []) {
@@ -398,7 +398,7 @@ export const executeStewardAction = createServerFn({ method: "POST" })
               pole: poleHit,
               ...(sprint ? { sprint } : {}),
               total,
-            } as unknown as Json,
+            } as unknown as NonNullable<Json>,
             updated_at: new Date().toISOString(),
           });
         } else {
@@ -416,7 +416,7 @@ export const executeStewardAction = createServerFn({ method: "POST" })
             user_id: p.id,
             race_id: d.raceId!,
             points: total,
-            breakdown: { ...b, ...(sprint ? { sprint } : {}), total } as unknown as Json,
+            breakdown: { ...b, ...(sprint ? { sprint } : {}), total } as unknown as NonNullable<Json>,
             updated_at: new Date().toISOString(),
           });
         }

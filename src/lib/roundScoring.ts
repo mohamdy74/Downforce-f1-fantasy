@@ -30,7 +30,7 @@ export type ScoreUpsertRow = {
   user_id: string;
   race_id: string;
   points: number;
-  breakdown: Json;
+  breakdown: NonNullable<Json>;
   updated_at: string;
 };
 
@@ -107,7 +107,7 @@ export function buildRaceScoreRows(params: {
             noSubmission: true,
             ...(sprint ? { sprint } : {}),
             total,
-          } as unknown as Json,
+          } as unknown as NonNullable<Json>,
           updated_at: nowIso,
         });
         continue;
@@ -141,7 +141,7 @@ export function buildRaceScoreRows(params: {
             noSubmission: true,
             ...(sprint ? { sprint } : {}),
             total,
-          } as unknown as Json,
+          } as unknown as NonNullable<Json>,
           updated_at: nowIso,
         });
         continue;
@@ -156,7 +156,7 @@ export function buildRaceScoreRows(params: {
           ...breakdown,
           ...(sprint ? { sprint } : {}),
           total,
-        } as unknown as Json,
+        } as unknown as NonNullable<Json>,
         updated_at: nowIso,
       });
     } else {
@@ -182,7 +182,7 @@ export function buildRaceScoreRows(params: {
             perfect: 0,
             ...(sprint ? { sprint } : {}),
             total,
-          } as unknown as Json,
+          } as unknown as NonNullable<Json>,
           updated_at: nowIso,
         });
       } else {
@@ -204,7 +204,7 @@ export function buildRaceScoreRows(params: {
             ...breakdown,
             ...(sprint ? { sprint } : {}),
             total,
-          } as unknown as Json,
+          } as unknown as NonNullable<Json>,
           updated_at: nowIso,
         });
       }

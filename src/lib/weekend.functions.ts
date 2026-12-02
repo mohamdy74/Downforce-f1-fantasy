@@ -59,7 +59,7 @@ type SessRow = {
   session_type: string;
   starts_at: string | null;
   status: string;
-  classification: Json;
+  classification: NonNullable<Json>;
   updated_at: string;
 };
 
@@ -273,7 +273,7 @@ async function ensureSchedule(admin: Admin, race: DbRace): Promise<SessRow[]> {
     session_type: string;
     starts_at: string;
     status: string;
-    classification: Json;
+    classification: NonNullable<Json>;
   }> = [];
   let changed = false;
   for (const [type, startsAt] of wanted) {
@@ -323,7 +323,7 @@ async function backfillCompletedSessions(admin: Admin, race: DbRace, rows: SessR
     id: SessRow["id"];
     race_id: DbRace["id"];
     session_type: SessRow["session_type"];
-    classification: Json;
+    classification: NonNullable<Json>;
     status: string;
     updated_at: string;
   }> = [];
@@ -349,7 +349,7 @@ async function backfillCompletedSessions(admin: Admin, race: DbRace, rows: SessR
             id: row.id,
             race_id: race.id,
             session_type: row.session_type,
-            classification: merged as unknown as Json,
+            classification: merged as unknown as NonNullable<Json>,
             status: isComplete ? "completed" : "live",
             updated_at: new Date().toISOString(),
           });
@@ -879,7 +879,7 @@ export const getWeekendSession = createServerFn({ method: "POST" })
         void supabaseAdmin
           .from("weekend_sessions")
           .update({
-            classification: effectiveRows as unknown as Json,
+            classification: effectiveRows as unknown as NonNullable<Json>,
             status: "live",
             updated_at: new Date().toISOString(),
           })
@@ -917,7 +917,7 @@ export const getWeekendSession = createServerFn({ method: "POST" })
     await supabaseAdmin
       .from("weekend_sessions")
       .update({
-        classification: merged as unknown as Json,
+        classification: merged as unknown as NonNullable<Json>,
         status: isComplete ? "completed" : "live",
         updated_at: new Date().toISOString(),
       })
