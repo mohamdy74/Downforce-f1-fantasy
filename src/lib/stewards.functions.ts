@@ -416,7 +416,11 @@ export const executeStewardAction = createServerFn({ method: "POST" })
             user_id: p.id,
             race_id: d.raceId!,
             points: total,
-            breakdown: { ...b, ...(sprint ? { sprint } : {}), total } as unknown as NonNullable<Json>,
+            breakdown: {
+              ...b,
+              ...(sprint ? { sprint } : {}),
+              total,
+            } as unknown as NonNullable<Json>,
             updated_at: new Date().toISOString(),
           });
         }
